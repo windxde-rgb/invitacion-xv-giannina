@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Save The Date - Giannina</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Lora:ital,wght@0,400..700;1,400..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <!-- Decoración Floral -->
+  <div class="floral-decoration top-left"></div>
+  <header class="hero">
+    <div class="hero-content watercolor-reveal">
+      <img src="/mi-hero.png?v=1.1" alt="Hero Portada" class="hero-image-full" id="hero-img" onerror="this.src='/flor-hero.jpg'" />
+    </div>
+    <div class="scroll-indicator">↓</div>
+  </header>
+
+  <!-- Invitación y Cuenta Regresiva Section -->
+  <section class="section countdown-section fade-in-up">
+    <p class="invitation-text" style="margin: 0 auto 2rem auto; text-align: center;">Me encantaría que me acompañes a celebrar mis 15 años en una noche inolvidable.</p>
+    <h2 class="script-title small-script">Faltan</h2>
+    <div class="countdown" id="countdown">
+      <div class="time-box"><span id="days">00</span><small>Días</small></div>
+      <div class="time-box"><span id="hours">00</span><small>Hrs</small></div>
+      <div class="time-box"><span id="minutes">00</span><small>Min</small></div>
+      <div class="time-box"><span id="seconds">00</span><small>Seg</small></div>
+    </div>
+  </section>
+
+  <!-- Event Details Section -->
+  <section class="section details-section fade-in-up">
+    <div class="card details-card">
+      <h3 class="script-title small-script">Cuándo</h3>
+      <p class="serif-text">Sábado</p>
+      <p class="serif-text" style="font-size: 1.5rem; color: var(--color-pink);">23 de mayo</p>
+      <p class="serif-text">2026 - 21:00 hs.</p>
+    </div>
+    <div class="card details-card">
+      <h3 class="script-title small-script">Dónde</h3>
+      <p class="serif-text">Terrazas Vista Verde</p>
+      <p class="address">Hotel & Eventos<br>P.º del Yacht y Golf Club, Asunción.</p>
+      
+      <div class="map-container" style="margin: 1.5rem 0; border-radius: 12px; overflow: hidden; border: 1px solid rgba(93, 74, 75, 0.15);">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3605.51608922851!2d-57.640696!3d-25.3539829!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x945da5b184ef3df5%3A0x6bba8d2f6d2e61a6!2sTerrazas%20Vista%20Verde%20Hotel%20%26%20Eventos!5e0!3m2!1ses!2spy!4v1712613143491!5m2!1ses!2spy" width="100%" height="200" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+      
+      <a href="https://www.google.com/maps/search/?api=1&query=Terrazas+Vista+Verde+Hotel+%26+Eventos+Asuncion" target="_blank" class="btn btn-primary">Ver Ubicación en Mapa</a>
+    </div>
+  </section>
+
+  <!-- Dress Code -->
+  <section class="section dress-code fade-in-up" style="text-align: center;">
+    <h2 class="script-title small-script">Dress Code</h2>
+    <p class="bold serif-text" style="font-size: 1.4rem;">Elegante</p>
+    <p class="restricted-color" style="margin-top: 1rem;">(Favor evitar tonos <span class="highlight-color">Rosa / Bordó</span>, ya que están reservados para la quinceañera).</p>
+  </section>
+
+  <!-- Gifts -->
+  <section class="section gifts-section fade-in-up">
+    <h2 class="script-title small-script">Regalos</h2>
+    <p class="gifts-intro">Tu presencia es mi mayor alegría. Si deseas hacerme un obsequio, me encantan estas opciones:</p>
+    <div class="gifts-grid">
+      <div class="gift-card">
+        <h3>Deportes y Moda</h3>
+        <p>Nike, Under Armour, Adidas, On Cloud, Zara, Forever 21, Meta.</p>
+      </div>
+      <div class="gift-card">
+        <h3>Belleza</h3>
+        <p>Victoria's Secret, Fuschia Make Up - Perfumes.</p>
+      </div>
+      <div class="gift-card">
+        <h3>Accesorios</h3>
+        <p>Joyería dorada.</p>
+      </div>
+    </div>
+
+    <div class="bank-details card" style="margin-top: 2rem;">
+      <h3 class="script-title small-script" style="font-size: 2.2rem;">Transferencia Bancaria</h3>
+      <p><strong>Banco Itaú</strong></p>
+      <p>Titular: Angélica Colman</p>
+      <p>C.I.: 3.646.049</p>
+      <p>Cuenta: 25765995</p>
+      <button class="btn btn-outline" onclick="copyCBU()">Copiar Cuenta</button>
+    </div>
+  </section>
+
+  <!-- RSVP Section -->
+  <section class="section rsvp-section fade-in-up" style="text-align: center;">
+    <h2 class="script-title small-script">Confirma tu asistencia</h2>
+    <p>Favor confirmar asistencia antes del <strong>15 de mayo de 2026</strong>.</p>
+    <p id="dynamic-passes" class="passes-info"></p>
+    <a href="#" class="btn btn-primary" id="btn-whatsapp">Asistiré por WhatsApp</a>
+  </section>
+
+  <footer class="footer">
+    <p class="script-title">¡Los espero!</p>
+  </footer>
+
+  <script src="./main.js" type="module"></script>
+</body>
+</html>

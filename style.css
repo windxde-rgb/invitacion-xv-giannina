@@ -1,0 +1,324 @@
+:root {
+  --color-script: #5D4A4B;
+  --color-pink: #EE898F;
+  --color-text: #6A5B5B;
+  --bg-color: #Fdfbf7;
+  --card-bg: rgba(255, 255, 255, 0.8);
+  
+  --font-script: 'Alex Brush', cursive;
+  --font-serif: 'Playfair Display', serif;
+  --font-body: 'Lora', serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-color);
+  background-image: url('https://www.transparenttextures.com/patterns/cream-paper.png');
+  color: var(--color-text);
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* Background elements */
+.floral-decoration {
+  position: fixed;
+  width: 450px;
+  height: 500px;
+  background: url('/flor-hero.jpg') no-repeat center/cover;
+  opacity: 0.08;
+  z-index: 0;
+  pointer-events: none;
+  filter: saturate(1.2);
+  mix-blend-mode: multiply;
+}
+.floral-decoration.top-left {
+  top: -100px;
+  left: -100px;
+  border-radius: 50%;
+  transform: rotate(45deg);
+}
+.floral-decoration.bottom-right {
+  bottom: -100px;
+  right: -100px;
+  border-radius: 50%;
+  transform: rotate(-135deg);
+}
+
+.section, .hero, .footer {
+  position: relative;
+  z-index: 1;
+}
+
+.section {
+  padding: 4rem 1.5rem;
+  max-width: 700px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* Animations */
+.fade-in-up {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 1s ease-out, transform 1s ease-out;
+}
+.fade-in-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Typography styles */
+.script-title {
+  font-family: var(--font-script);
+  color: var(--color-script);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.small-script {
+  font-size: 3.5rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Hero Section */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 2rem;
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 800px;
+}
+
+.hero-image-full {
+  width: 100%;
+  max-width: 800px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  mix-blend-mode: multiply; /* Para difuminar el borde y fundirse con el fondo */
+}
+
+.watercolor-reveal {
+  opacity: 0;
+  animation: revealWatercolor 3.5s cubic-bezier(0.25, 1, 0.5, 1) forwards !important;
+}
+
+@keyframes revealWatercolor {
+  0% {
+    opacity: 0;
+    filter: blur(15px) saturate(2);
+    transform: scale(0.97);
+  }
+  50% {
+    opacity: 0.7;
+    filter: blur(4px) saturate(1.3);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0px) saturate(1);
+    transform: scale(1);
+  }
+}
+
+.invitation-text {
+  font-size: 1.2rem;
+  font-style: italic;
+  color: var(--color-text);
+  max-width: 500px;
+}
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 30px;
+  font-size: 1.5rem;
+  color: var(--color-script);
+  animation: bounce 2s infinite;
+}
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-10px); }
+  60% { transform: translateY(-5px); }
+}
+
+/* Countdown */
+.countdown {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+.time-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.time-box span {
+  font-size: 2.5rem;
+  font-family: var(--font-serif);
+  color: var(--color-pink);
+  background: var(--card-bg);
+  width: 75px;
+  height: 75px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(238, 137, 143, 0.4);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+}
+.time-box small {
+  margin-top: 0.5rem;
+  font-style: italic;
+  font-size: 0.9rem;
+}
+
+/* Sections & Cards */
+.details-section, .gifts-section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  justify-content: center;
+}
+.card {
+  background: var(--card-bg);
+  border: 1px solid rgba(93, 74, 75, 0.15);
+  border-radius: 12px;
+  padding: 2.5rem 1.5rem;
+  flex: 1;
+  min-width: 280px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+  transition: transform 0.3s;
+}
+.card:hover {
+  transform: translateY(-3px);
+}
+.serif-text {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  margin-bottom: 0.4rem;
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  padding: 0.8rem 2rem;
+  border-radius: 30px;
+  text-decoration: none;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  border: none;
+  margin-top: 1rem;
+  font-size: 1rem;
+}
+.btn-primary {
+  background-color: var(--color-pink);
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(238, 137, 143, 0.3);
+}
+.btn-primary:hover {
+  background-color: #d8767c;
+  transform: scale(1.03);
+}
+.btn-outline {
+  border: 1px solid var(--color-script);
+  color: var(--color-script);
+  background: transparent;
+}
+.btn-outline:hover {
+  background: var(--color-script);
+  color: var(--bg-color);
+}
+
+/* Dress Code & Highlights */
+.highlight-color {
+  color: var(--color-pink);
+  font-weight: bold;
+}
+
+/* Gifts */
+.gifts-intro {
+  margin-bottom: 2rem;
+  font-style: italic;
+}
+.gifts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+}
+.gift-card {
+  border-bottom: 1px solid rgba(93, 74, 75, 0.1);
+  padding: 1rem;
+}
+.gift-card h3 {
+  font-family: var(--font-serif);
+  color: var(--color-script);
+  margin-bottom: 0.5rem;
+}
+.bank-details {
+  text-align: center;
+  max-width: 450px;
+  margin: 0 auto;
+}
+.bank-details p {
+  margin-bottom: 0.5rem;
+}
+
+/* RSVP */
+.passes-info {
+  margin: 1.5rem 0;
+  font-family: var(--font-serif);
+  color: var(--color-script);
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+.footer {
+  text-align: center;
+  padding: 3rem 1rem;
+  border-top: 1px solid rgba(93, 74, 75, 0.1);
+  margin-top: 3rem;
+}
+.footer .script-title {
+  font-size: 3.5rem;
+}
+
+/* Mobile adjustments */
+@media (max-width: 600px) {
+  .hero { 
+    padding: 0; 
+    min-height: auto;
+    margin-bottom: 2rem;
+  }
+  .hero-content {
+    max-width: 100%;
+  }
+  .hero-image-full {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+  }
+  .hero .script-title { font-size: 4rem; }
+  .date-big { font-size: 3.5rem; }
+  .date-big::before, .date-big::after { font-size: 3rem; }
+  .main-name { font-size: 4rem; }
+  .time-box span { width: 60px; height: 60px; font-size: 1.8rem; }
+  .section { padding: 3rem 1rem; }
+}
